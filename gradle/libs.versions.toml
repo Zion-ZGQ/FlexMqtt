@@ -14,6 +14,8 @@ material = "1.14.0"
 kotlinxCoroutines = "1.7.3"
 #paho mqtt
 pahoMqtt = "1.2.5"
+#hive mqtt
+hiveMqtt = "1.3.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -36,6 +38,8 @@ kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
 #paho mqtt
 paho-mqtt = {group = "org.eclipse.paho",name = "org.eclipse.paho.client.mqttv3",version.ref = "pahoMqtt"}
+#hive mqtt
+hive-mqtt = {group = "com.hivemq",name = "hivemq-mqtt-client",version.ref = "hiveMqtt"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

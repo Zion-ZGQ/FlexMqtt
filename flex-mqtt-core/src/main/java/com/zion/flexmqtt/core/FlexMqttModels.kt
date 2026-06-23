@@ -6,6 +6,8 @@ sealed interface FlexConnectionState {
     object Disconnected : FlexConnectionState
     object Connecting: FlexConnectionState
     object Connected: FlexConnectionState
+
+    data class Reconnecting(val remainingSeconds: Int) : FlexConnectionState
     data class Error(val throwable: Throwable): FlexConnectionState
 }
 

@@ -31,3 +31,4 @@ rootProject.name = "FlexMqttDemo"
 include(":app")
 include(":flex-mqtt-core")
 include(":flex-mqtt-engine-paho")
+include(":flex-mqtt-engine-hivemq")
