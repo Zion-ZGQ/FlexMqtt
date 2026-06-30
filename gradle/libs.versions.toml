@@ -16,6 +16,8 @@ kotlinxCoroutines = "1.7.3"
 pahoMqtt = "1.2.5"
 #hive mqtt
 hiveMqtt = "1.3.0"
+# maven发布
+vanniktechPublish = "0.30.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -41,8 +43,10 @@ paho-mqtt = {group = "org.eclipse.paho",name = "org.eclipse.paho.client.mqttv3",
 #hive mqtt
 hive-mqtt = {group = "com.hivemq",name = "hivemq-mqtt-client",version.ref = "hiveMqtt"}
 
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-
+# 🎯 注册别名（注意：toml 里的键名用连字符或下划线，Gradle 会自动转成小驼峰）
+vanniktech-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechPublish" }

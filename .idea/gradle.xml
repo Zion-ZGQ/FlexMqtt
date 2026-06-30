@@ -11,6 +11,7 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/flex-mqtt-core" />
+            <option value="$PROJECT_DIR$/flex-mqtt-engine-hivemq" />
             <option value="$PROJECT_DIR$/flex-mqtt-engine-paho" />
           </set>
         </option>
