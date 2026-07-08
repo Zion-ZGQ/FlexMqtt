@@ -1,7 +1,5 @@
 package com.zion.flexmqtt.core
 
-class FlexMqttModels {
-}
 sealed interface FlexConnectionState {
     object Disconnected : FlexConnectionState
     object Connecting: FlexConnectionState

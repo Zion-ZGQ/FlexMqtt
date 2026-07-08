@@ -27,6 +27,8 @@ dependencyResolutionManagement {
     }
 }
 
+includeBuild("build-logic")
+
 rootProject.name = "FlexMqttDemo"
 include(":app")
 include(":flex-mqtt-core")

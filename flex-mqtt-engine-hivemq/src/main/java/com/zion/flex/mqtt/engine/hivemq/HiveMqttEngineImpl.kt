@@ -89,25 +89,23 @@ class HiveMqttEngineImpl : MqttEngine {
      * 核心：启动一个长连不断的异步消息订阅接收泵
      */
     private fun startMessagePump() {
-        engineScope.launch {
-            try {
-                // 将阻塞客户端桥接到流接收器上，全自动抽取 Broker 吐过来的所有消息
-                hiveClient?.toAsync()?.publishes(MqttGlobalPublishFilter.ALL) { publish ->
-                    // 抓到消息后转换格式发射到核心层的统一公共管道中
-                    engineScope.launch {
-                        val payloadBytes = publish.payloadAsBytes
-                        val flexMsg = FlexMqttMessage(
-                            topic = publish.topic.toString(),
-                            payload = payloadBytes,
-                            qos = publish.qos.code,
-                            retain = publish.isRetain
-                        )
-                        _messageFlow.emit(flexMsg)
-                    }
+        try {
+            // 将阻塞客户端桥接到流接收器上，全自动抽取 Broker 吐过来的所有消息
+            hiveClient?.toAsync()?.publishes(MqttGlobalPublishFilter.ALL) { publish ->
+                // 抓到消息后转换格式发射到核心层的统一公共管道中
+                engineScope.launch {
+                    val payloadBytes = publish.payloadAsBytes
+                    val flexMsg = FlexMqttMessage(
+                        topic = publish.topic.toString(),
+                        payload = payloadBytes,
+                        qos = publish.qos.code,
+                        retain = publish.isRetain
+                    )
+                    _messageFlow.emit(flexMsg)
                 }
-            } catch (e: Exception) {
-                e.printStackTrace()
             }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 
