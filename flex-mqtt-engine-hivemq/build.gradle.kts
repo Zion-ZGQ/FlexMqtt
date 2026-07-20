@@ -1,29 +1,10 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("flex.android.library")
     id("flex.android.publish")
 }
 
 android {
     namespace = "com.zion.flex.mqtt.engine.hivemq"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
-
-    defaultConfig {
-        minSdk = 21
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        // 🎯 子模块也必须同步打开脱糖开关！
-        isCoreLibraryDesugaringEnabled = true
-
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
 }
 
 dependencies {

@@ -1,27 +1,15 @@
 plugins {
-    `kotlin-dsl` // 🎯 开启 Gradle 钦定的 Precompiled Script Plugins 核心黑科技
-    alias(libs.plugins.android.library) apply false
-    alias(libs.plugins.vanniktech.publish) apply false
+    `kotlin-dsl` // 激活预编译脚本黑科技
+    alias(libs.plugins.android.library) apply false //仅引入 Android 编译期 API
+    alias(libs.plugins.vanniktech.publish) apply false //仅引入 发布插件 编译期 API
 }
 
 repositories {
-    google()
-    mavenCentral()
+    google() // 说明去哪里下载依赖
+    mavenCentral() // 当下面的 dependencies 声明了需要哪些 Jar 包时，去这两个仓库下载。
 }
 
-// 两种方法，二选一
-// 🎯 【核心破局】：因为 build-logic 是独立复合构建，必须用官方基类去后台安全提货！
-//val catalog = extensions.getByType<VersionCatalogsExtension>().named("libs")
-//
-//dependencies {
-//    // 🔒 顺着网线直接精准组装物理坐标依赖！对应你 TOML 里的最新别名
-//    // 这样，插件里的所有类（包括 SonatypeHost）才会真正 100% 曝光给你的自定义发布脚本！
-//    implementation(catalog.findLibrary("android-gradlePlugin").get())
-//    implementation(catalog.findLibrary("vanniktech-publish-gradlePlugin").get())
-//}
-
-dependencies {
-    // 🎯 用 libs 里的定义，彻底消灭硬编码字符串！
+dependencies { //为“编写插件的代码”提供编译期依赖
     // 提示：确保你的主项目 libs.versions.toml 的 [libraries] 节点下有对应的别名配置
     implementation(libs.android.gradlePlugin)
     implementation(libs.vanniktech.publish.gradlePlugin)

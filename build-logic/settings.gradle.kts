@@ -6,6 +6,15 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+// 缺少pluginManagement会报下面的错误。
+//Plugin [id: 'com.android.library', version: '9.2.1', apply: false] was not found in any of the following sources:
+//
+//- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+//- Included Builds (No included builds contain this plugin)
+//- Plugin Repositories (could not resolve plugin artifact 'com.android.library:com.android.library.gradle.plugin:9.2.1')
+//  Searched in the following repositories:
+//    Gradle Central Plugin Repository
+
 // 声明构建逻辑自身需要的仓库
 dependencyResolutionManagement {
     repositories {

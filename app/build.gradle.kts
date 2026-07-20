@@ -1,24 +1,14 @@
 plugins {
-    alias(libs.plugins.android.application)
+    id("flex.android.application")
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.zion.flexmqttdemo"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+
 
     defaultConfig {
         applicationId = "com.zion.flexmqttdemo"
-        minSdk = 21
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // 🎯 就是这里！加入以下 packaging 冲突过滤器，彻底消灭 Netty 打架问题
@@ -41,9 +31,6 @@ android {
     compileOptions {
         // 🎯 核心武器 1：强制激活核心库脱糖工具，把 Java 8 所有的 Lambda 翻译成 5.0 能看懂的老旧代码
         isCoreLibraryDesugaringEnabled = true
-
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
         compose = true

@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("flex.android.library")
     id("flex.android.publish")
     // 🎯 1. 只需要这一个发布插件就足够了，它会接管一切！
 //    id("com.vanniktech.maven.publish")
@@ -14,21 +14,6 @@ plugins {
 
 android {
     namespace = "com.zion.flexmqtt.core"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
-
-    defaultConfig {
-        minSdk = 21
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
 }
 // 🎯 2. 用这个现代的配置块替代你刚才发的全部旧代码！
 //mavenPublishing {
