@@ -48,3 +48,13 @@ include(":app")
 include(":flex-mqtt-core")
 include(":flex-mqtt-engine-paho")
 include(":flex-mqtt-engine-hivemq")
+
+// 🎯 核心黑科技：定义依赖替换规则
+includeBuild(".") { // 替换当前工程内部的模块关系，或者指定外部路径 includeBuild("../FlexMqttCore")
+    dependencySubstitution {
+        // 当任何模块声明依赖远程的 "io.github.zion-zgq:flex-mqtt-core" 时，
+        // Gradle 强制将其重定向（Substitute）为本地的 project(":flex-mqtt-core")
+        substitute(module("io.github.zion-zgq:flex-mqtt-core"))
+            .using(project(":flex-mqtt-core"))
+    }
+}

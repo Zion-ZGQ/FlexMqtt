@@ -9,7 +9,9 @@ android {
 
 dependencies {
 
-    implementation(project(":flex-mqtt-core"))
+//    implementation(project(":flex-mqtt-core"))
+    implementation("io.github.zion-zgq:flex-mqtt-core:1.0.0")
+    
     implementation(libs.androidx.core.ktx)
     implementation(libs.paho.mqtt)
     implementation(libs.kotlinx.coroutines.android)
