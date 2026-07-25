@@ -5,6 +5,9 @@ plugins {
 }
 
 repositories {
+    maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+    maven { url = uri("https://maven.aliyun.com/repository/google") }
+    maven { url = uri("https://maven.aliyun.com/repository/public") }
     google() // 说明去哪里下载依赖
     mavenCentral() // 当下面的 dependencies 声明了需要哪些 Jar 包时，去这两个仓库下载。
 }

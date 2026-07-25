@@ -1,6 +1,9 @@
 // 🎯 【核心追补】：告诉 build-logic 在拉取第三方插件时，去哪里下载工具包
 pluginManagement {
     repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
         google()            // 👈 补上它，Gradle 就能顺藤摸瓜找到你的 9.2.1 Android 插件了！
         mavenCentral()
         gradlePluginPortal()
@@ -18,6 +21,9 @@ pluginManagement {
 // 声明构建逻辑自身需要的仓库
 dependencyResolutionManagement {
     repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
         google()
         mavenCentral()
         gradlePluginPortal()

@@ -32,8 +32,8 @@ dokka = "1.9.20"
 
 # 子模块版本号
 flexMqttCore = "1.0.1"
-flexMqttEnginePaho = "1.0.2"
-flexMqttEngineHivemq = "1.0.3"
+flexMqttEnginePaho = "1.0.1"
+flexMqttEngineHivemq = "1.0.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -61,6 +61,7 @@ hive-mqtt = {group = "com.hivemq",name = "hivemq-mqtt-client",version.ref = "hiv
 # 给gradle-logic用的
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 vanniktech-publish-gradlePlugin = { group = "com.vanniktech", name = "gradle-maven-publish-plugin", version.ref = "vanniktechPublish" }
+kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -69,3 +70,4 @@ android-library = { id = "com.android.library", version.ref = "agp" }
 # 🎯 注册别名（注意：toml 里的键名用连字符或下划线，Gradle 会自动转成小驼峰）
 vanniktech-publish = { id = "com.vanniktech.maven.publish", version.ref = "vanniktechPublish" }
 dokka = { id = "org.jetbrains.dokka", version = "1.9.20" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
